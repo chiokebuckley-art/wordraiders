@@ -63,7 +63,7 @@ function score(s,q,stage,right,elapsed){
  if(stage===w.level&&(stage!==4||w.due<=t)){
  w.level++;if(stage===0)w.first=t;
  }
- if(w.retry===stage)delete w.retry;
+ if(w.retry===stage){delete w.retry;if(stage===4&&w.level===4){w.due=t+DAY;return}}
  w.due=w.retry!=null?t+300000:t+[0,1,3,7,14,30][w.level]*DAY;
 }
 function merge(a,b){
@@ -145,14 +145,14 @@ function play(s,x){
  const prompt=[q.clue,'What does “'+q.word+'” mean?','Spell the missing word.',q.context,'Remember the missing word without choices.'][stage];
  const code=stage===0&&current<3?'<div class="tiles"><em>?</em> + <em>'+['build','lock','view'][current]+'</em></div>':'';
  const textInput=stage===2||stage===4;
- return tag(regions[q.r]+' · '+stages[stage])+(passed?
- '<h2>'+q.win+'</h2><p><strong>'+q.word+'</strong> · '+q.why+'</p>'+meter(w.level,5)+
+ return tag('Step '+(stage+1)+' / 5 · '+stages[stage])+(passed?
+ '<h2>'+(stage===0?q.win:'Well done!')+'</h2><p><strong>'+q.word+'</strong> · '+q.why+'</p>'+meter(w.level,5)+
  (teaching?'<p>Explain “'+q.word+'” to a friend. Use it in a different sentence, then check your meaning.</p>'+btn('example','Show an example','quiet')+'<p id="k-example"></p>':btn('teach','Teach it back','quiet'))+
- big(stage<3?'nextStage':'home',stage<3?'Try '+stages[stage+1].toLowerCase():'Back to the trail')+btn('home','Finish for now','quiet'):
+ big(stage<3?'nextStage':'home',stage<3?'Try '+stages[stage+1].toLowerCase():'Back to the trail')+(stage<3?btn('home','Finish for now','quiet'):''):
  '<h2>'+q.title+'</h2><p>'+prompt+'</p>'+(textInput?'<p>'+q.context+'</p>':code)+
  '<div role="status">'+(feedback?'<p class="hint">'+feedback+'</p>':'')+'</div>'+
  (textInput?'<form><input aria-label="Missing word" maxlength="30" placeholder="Type the word" autocomplete="off" autocapitalize="none" spellcheck="false" required><button class="go">Check word</button></form>':'<div class="options">'+choices.map((c,i)=>btn('pick:'+i,c)).join('')+'</div>')+
- btn('hear',ico(6)+' Hear it','quiet')+btn('home','Leave quest','quiet'))
+ (x.total>=5?btn('hint','Clue','quiet'):'')+btn('hear',ico(6)+' Hear it','quiet')+btn('home','Leave quest','quiet'))
 }
 const meter=(n,max)=>'<progress value="'+Math.min(n,max)+'" max="'+max+'"></progress><small>'+n+' of '+max+'</small>';
 function recommended(s,x){
@@ -164,7 +164,7 @@ function home(s,x,q){
  const w=s.words[q.i],assigned=s.plan.i===q.i&&!(w?.at>=s.plan.at&&w.retry==null);
  const intro=!x.done&&q.i===0;
  return tag((assigned?'Assigned quest':w?.due<=now()?'Review time':w?.level?'Practice':'Today’s quest')+' · 3 min')+
- '<h1>'+q.title+'</h1><p>'+(w?.level?'Practice '+stages[w.retry??Math.min(4,w.level)].toLowerCase()+' in '+regions[q.r]+'.':intro?'Learn how <strong>re-</strong> means again.':q.power+'.')+'</p>'+
+ '<h1>'+q.title+'</h1><p>'+(w?.level?'Practice '+stages[w.retry??(w.due>now()?Math.min(3,w.level):Math.min(4,w.level))].toLowerCase()+' in '+regions[q.r]+'.':intro?'Learn how <strong>re-</strong> means again.':q.power+'.')+'</p>'+
  (intro?'<div class="tiles"><em>re</em> + <em>build</em> → <b><strong>re</strong>build</b></div>':'')+
  big('start:'+q.i,w?.level?'Practice now':'Start quest')+
  '<div class="pair">'+btn('map','Explore map','quiet')+btn('classic','All lessons & games','quiet')+'</div>'+
@@ -177,9 +177,13 @@ const stars=n=>'<strong>'+'★'.repeat(n)+'</strong>'+'☆'.repeat(5-n);
 function wordLine(q,s){return line('start:'+q.i,scene(q.r),q.title+' '+stars(s.words[q.i]?.level||0),s.words[q.i]?.level?q.word+' · '+q.power:q.power)}
 function town(s,x){
  const count=sum(values(s.build)),family=all().map(p=>stats(load(p.id))),together=sum(family.map(f=>f.total)),helpers=family.filter(f=>f.total).length;
- return tag('Level '+(count+1)+' · '+x.done+' words found')+'<h2>'+esc(player.name)+'’s kingdom</h2><p>Each new star gives your region one resource. Build at 1, 5 and 10 stars.</p>'+
+ return tag('Level '+(count+1)+' · '+x.done+(x.done===1?' word found':' words found'))+'<h2>'+esc(player.name)+'’s kingdom</h2><p>Each new star gives your region one resource. Build at 1, 5 and 10 stars.</p>'+
  buildings.map((b,i)=>{const n=s.build[i]||0,cost=[1,5,10][n];return '<div class="item">'+art(scene(i),'thumb')+'<span><b>'+b+' · '+['Site','Built','Grand','Royal'][n]+'</b><small>'+goods[i]+' · '+x.stock[i]+(cost?' / '+cost:'')+'</small></span>'+(!cost?'★':x.stock[i]>=cost?btn('build:'+i,n?'Upgrade':'Build','mini'):btn('region:'+i,'Earn','mini'))+'</div>'}).join('')+
  '<h3>Family kingdom</h3><p>'+helpers+' explorers · '+together+' stars together</p>'+meter(together,30)+'<p>'+(together>=30&&helpers>=2?'Royal harbor unlocked! Your team can now sail together.':'Two players and 30 stars unlock the royal harbor. Everyone on this device contributes.')+'</p>'+(together>=30&&helpers>=2?line('region:4',6,'Royal harbor','Set sail for Grammar Islands'):'')
+}
+const gear=['Trail scarf','Star cloak','Royal crown','Sky rider'];
+function wardrobe(s,x){
+ return '<h3>Outfit & mount</h3><div class="options">'+gear.map((t,i)=>btn('gear:'+i,t+(x.total<[0,5,15,30][i]?' · '+[0,5,15,30][i]+' stars':s.avatar.gear===i?' ✓':''),s.avatar.gear===i?'mini':'',x.total<[0,5,15,30][i])).join('')+'</div>'+(x.total>=5?'<p>Scout ability unlocked · use a clue in any mission.</p>':'<p>Collect 5 stars to unlock a clue during missions.</p>')
 }
 function awards(s,x){
  return tag('Level '+x.level)+'<h2>'+x.rank+'</h2>'+meter(x.total,120)+'<h3>Choose your companion</h3>'+companions.map((a,i)=>btn('avatar:'+i,art(i+10,'thumb')+a+(x.done<[0,3,9][i]?' · '+[0,3,9][i]+' words':(s.avatar.i||0)===i?' ✓':''),'line',x.done<[0,3,9][i])).join('')+
@@ -213,12 +217,32 @@ function parent(){
  return tag('Parent dashboard')+'<h2>'+esc(p.name)+'</h2><div class="options">'+all().map(t=>btn('child:'+esc(t.id),esc(t.name),t.id===p.id?'mini':'')).join('')+'</div>'+
  '<p>'+(p.sync?status[p.id]||'Checking sync…':'Local profile · link from original Settings')+'</p>'+btn('refresh','Refresh linked players','quiet')+
  '<h3>Adventure · last 7 days</h3><div class="chart">'+week.map((d,i)=>'<span>'+(d.tries||0)+'<i style="height:'+Math.round(72*(d.tries||0)/Math.max(1,...week.map(d=>d.tries||0)))+'px"></i>'+new Date(now()-(6-i)*DAY).toLocaleDateString('en',{weekday:'short'})+'</span>').join('')+'</div><small>Attempts per day · '+streak+' day streak</small>'+
- [['Accuracy',pct(tot('right'),tot('tries'))],['Spelling',pct(tot('spelled'),tot('spells'))],['Reading clues',pct(tot('read'),tot('reads'))],['30+ day recall',pct(tot('kept'),tot('recall'))],['Answer time',Math.round(tot('seconds')/60)+' min'],['Mastered · all time',x.master+' / 24'],['Due for review',x.due.length],['Original Word Quest',earned(legacy.quest)+' stars'],['Original Spelling Quest',earned(legacy.spelling)+' stars']].map(([k,v])=>'<div class="item"><span>'+k+'</span><b>'+v+'</b></div>').join('')+
+ [['Weekly goal',tot('tries')+' / '+((s.plan.goal||5)*7)],['Accuracy',pct(tot('right'),tot('tries'))],['Spelling',pct(tot('spelled'),tot('spells'))],['Reading clues',pct(tot('read'),tot('reads'))],['30+ day recall',pct(tot('kept'),tot('recall'))],['Answer time',Math.round(tot('seconds')/60)+' min'],['Mastered · all time',x.master+' / 24'],['Due for review',x.due.length],['Original Word Quest',earned(legacy.quest)+' stars'],['Original Spelling Quest',earned(legacy.spelling)+' stars']].map(([k,v])=>'<div class="item"><span>'+k+'</span><b>'+v+'</b></div>').join('')+
  '<small>— means no eligible attempts. Recall counts scheduled checks at least 30 days after first success.</small><h3>Missed words · all time</h3><p>'+(missed.map(q=>q.word+' ('+s.words[q.i].miss+')').join(', ')||'None yet')+'</p>'+
  '<h3>Next assignment</h3><p>Suggested · '+(x.due[0]||missed[0]||x.next||quests[0]).title+'</p><select aria-label="Assignment">'+quests.map(q=>'<option value="'+q.i+'" '+(q.i===(s.plan.i??(x.due[0]||missed[0]||x.next)?.i)?'selected':'')+'>'+q.title+' · '+q.word+'</option>').join('')+'</select>'+
  '<p>Daily goal · attempts</p><input type="number" min="1" max="50" aria-label="Daily goal" value="'+(Number(s.plan.goal)||5)+'">'+big('assign','Save assignment')+
  '<p role="status" id="k-saved">'+(s.plan.i!=null?'Last assigned · '+quests[s.plan.i]?.title:'')+'</p>'+btn('home','Lock & leave','quiet')
 }
+const relics=[
+ ['Bridge',''],['Chest','M8 31h64v31H8z M8 31q0-22 32-22t32 22 M8 39h64 M36 33h8v14h-8Z'],['Trail','M39 65V8M9 15h54l9 9-9 9H9ZM71 39H18L9 47l9 8h53Z'],
+ ['Lantern','M16 26h48l-5 34H21ZM11 26L40 9l29 17ZM24 61h32M40 9V3'],['Boat','M6 44h68L60 60H20ZM40 6v38M36 10L12 39h24ZM45 17v22h21Z'],['Flock','M18 49C-3 40 8 20 23 22 26 3 51 5 54 22 77 11 78 46 60 47Q39 63 18 49ZM24 51v10M53 50v11M59 25v5'],
+ ['Shield','M40 6L67 16V38Q67 54 40 65Q13 54 13 38V16ZM40 7V62M14 30h52'],['Letter','M7 12h66v45H7ZM7 12L40 40 73 12M7 57l22-26M73 57L51 31'],['Crown','M14 56L6 16l20 16L40 8l14 24 20-16-8 40ZM14 47h52'],
+ ['Vase','M25 7h30L49 25C79 38 59 61 51 62H29C21 61 1 38 31 25ZM30 17h20M20 37h40M20 49h40'],['Scroll','M20 9h42v46H20zM13 9h55M13 56h55M29 23h24M29 33h20M29 43h14'],['Storm','M16 37C0 26 17 11 27 17 37-5 60 10 58 21 74 15 79 37 61 37ZM42 38L29 53h10l-2 12 16-18H42Z'],
+ ['Ship',4],['Wave','M8 45Q23 46 30 26Q42 3 68 24Q39 23 53 42Q64 56 73 46Q54 68 8 45Z'],['Anchor','M40 21V60M24 29h32M10 40Q40 80 70 40M10 40v14M70 40v14M40 21a8 8 0 1 1 .1 0'],
+ ['Shelter','M6 58L40 8 74 58ZM40 27L25 58h30Z'],['Stream','M40 6Q-4 58 40 63Q84 58 40 6ZM26 44q1 10 12 11'],['Peak','M4 60L36 15l17 26 9-14 15 33ZM36 15V2l20 5-20 7M22 35l12-4 6 8 6-7'],
+ ['Cart','M7 19h52v26H7ZM59 28l14-11M20 59a7 7 0 1 1 .1 0M49 59a7 7 0 1 1 .1 0'],['Star','M40 4L50 25 73 27 56 43 60 65 40 54 20 65 24 43 7 27 30 25Z'],['Aqueduct','M6 14h68v43H62V39a8 8 0 0 0-16 0v18H34V39a8 8 0 0 0-16 0v18H6ZM6 23h68'],
+ ['Lamp',3],['Water',16],['Book','M40 19Q26 6 6 11V54Q25 49 40 62Q55 49 74 54V11Q54 6 40 19V62M14 22l16 4M14 33l16 4M65 22l-16 4M65 33l-16 4']
+];
+function badge(i,won){
+ if(!i)return '';
+ const [label,p]=relics[i];
+ return '<div class="relic '+(won?'won':'')+'"><svg viewBox="0 0 80 70" role="img" aria-label="'+label+'"><path d="'+(typeof p==='number'?relics[p][1]:p)+'"/></svg>'+(won?'<b>✓</b>':'')+'</div>'
+}
+function team(){
+ const members=all().map(p=>load(p.id)),today=members.filter(s=>s.days[day()]?.right>0).length;
+ return '<h3>Family expedition</h3><p>Each explorer gets one answer right today to light the beacon.</p>'+meter(today,Math.max(2,members.length))+(today>=Math.max(2,members.length)?'<p>✦ Beacon lit! The team found a hidden trail.</p>'+line('bonus',9,'Secret trail','Play a mystery quest together'):'')
+}
+
 function render(){
  const s=load(player.id),x=stats(s),q=recommended(s,x),r=view==='play'?quests[current].r:view==='region'?current:q.r;
  const hero=view==='home'||view==='play'||view==='town';
@@ -226,8 +250,8 @@ function render(){
  switch(view){
  case 'home':content=home(s,x,q);break;
  case 'play':content=play(s,x);break;
- case 'town':content=town(s,x);break;
- case 'awards':content=awards(s,x);break;
+ case 'town':content=town(s,x)+team();break;
+ case 'awards':content=awards(s,x)+wardrobe(s,x);break;
  case 'map':content=map(s,x);break;
  case 'region':content=tag(skills[r])+'<h2>'+regions[r]+'</h2>'+quests.filter(t=>t.r===r).map(t=>wordLine(t,s)).join('')+btn('map','‹ World map','quiet');break;
  case 'bag':content=tag(x.done+' powers · '+x.master+' mastered')+'<h2>My inventory</h2><p>Recognize, explain, spell, use, then recall each word after two weeks.</p>'+quests.filter(t=>s.words[t.i]?.level).map(t=>wordLine(t,s)).join('')+big('map','Find word powers');break;
@@ -236,11 +260,11 @@ function render(){
  case 'menu':content=tag('WordRaiders')+'<h2>Explorer menu</h2>'+line('map',0,'World map','8 regions · 24 quests')+line('classic',5,'All lessons & games','Original home, grade journey, settings and sync')+line('switch',10,'Switch player','Choose or add a profile')+line('parent',2,'Parent dashboard','Progress, goals & assignments')+'<h3>Buckley Academy</h3><a href="/engineering-quest/">Engineering Quest ↗</a> · <a href="/Science/">Science Islands ↗</a>'+btn('home','Close','quiet');break;
  }
  const pic=view==='town'?2:r===0&&((view==='play'&&passed&&current===0)||(s.words[0]?.level&&!(view==='play'&&current===0)))?1:scene(r);
- root.innerHTML='<section class="shell"><header>'+btn('switch',art(10+(s.avatar.i||0),'portrait')+'<span class="sr">Switch player</span>','circle')+btn('home','WORD<strong>RAIDERS</strong>','brand')+btn('menu',ico(5)+'<span class="sr">Menu</span>','circle')+'</header>'+
- (hero?'<div class="vista '+(view==='play'?'short':'')+'">'+art(pic)+'<span>'+(view==='town'?'Family lands':regions[r])+'</span>'+(view==='town'?buildings.map((b,i)=>s.build[i]?'<b style="left:'+([12,37,62,82,22,46,68,86][i])+'%;top:'+(i<4?43:74)+'%" title="'+b+'">'+['','◆','★','♛'][s.build[i]]+'</b>':'').join(''):'')+'</div>':'')+
+ root.innerHTML='<section class="shell"><header>'+btn('switch',art(10+(s.avatar.i||0),'portrait outfit'+Number(s.avatar.gear||0))+('<span class="crest">'+(['','✦','♛','♞'][s.avatar.gear]||'')+'</span>')+'<span class="sr">Switch player</span>','circle')+btn('home','WORD<strong>RAIDERS</strong>','brand')+btn('menu',ico(5)+'<span class="sr">Menu</span>','circle')+'</header>'+
+ (hero?'<div class="vista '+(view==='play'?'short '+(passed?'cleared':''):'')+'">'+art(pic)+(view==='play'?badge(current,passed):'')+'<span>'+(view==='town'?'Family lands':regions[r])+'</span>'+(view==='town'?buildings.map((b,i)=>s.build[i]?'<b style="left:'+([12,37,62,82,22,46,68,86][i])+'%;top:'+(i<4?43:74)+'%" title="'+b+'">'+['','◆','★','♛'][s.build[i]]+'</b>':'').join(''):'')+'</div>':'')+
  '<main tabindex="-1">'+content+'</main><nav>'+pages.map((v,i)=>btn(v,ico(i)+names[i],v===view?'active':'')).join('')+'</nav></section>';
  root.scrollTop=0;
- root.querySelector('main')?.focus?.({preventScroll:true});
+ if(view!=='home')root.querySelector('main')?.focus?.({preventScroll:true});
 }
 function leave(action){
  unlocked=0;classic=true;root.hidden=true;document.body.classList.remove('k-active');back.hidden=false;
@@ -251,20 +275,23 @@ function action(a){
  const [v,arg]=a.split(':'),i=Number(arg),s=load(player.id);
  if(view==='parent'&&unlocked&&now()>=unlocked)return go('parent');
  if(['classic','switch','notebook'].includes(v))return leave(v);
+ if(v==='bonus')return start(Math.floor(Math.random()*quests.length),0);
  if(v==='start')return start(i);
  if(v==='region')current=i;
  if(v==='pick')return check(choices[i]);
  if(v==='nextStage')return start(current,stage+1);
  if(v==='teach'){teaching=true;return render()}
  if(v==='example'){let q=quests[current];$('#k-example').textContent=q.context.replace('___',q.word);return}
+ if(v==='hint'){const q=quests[current];root.querySelector('[role=status]').textContent=stage===0?q.power:stage===1?q.context.replace('___',q.word):'Starts with '+q.word[0]+' · '+q.word.length+' letters';return}
+ if(v==='gear'){if(stats(s).total>=[0,5,15,30][i])s.avatar={...s.avatar,gear:i,at:now()};persist(player.id,s);return render()}
  if(v==='hear'){
  const q=quests[current],t=stage===0?q.clue:stage===1?q.word:q.context.replace('___',q.word);
  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)}else root.querySelector('[role=status]').textContent='Speech is unavailable on this device.';
  return
  }
  if(v==='build'){const n=s.build[i]||0;if(stats(s).stock[i]>=[1,5,10][n])s.build[i]=n+1;persist(player.id,s);return render()}
- if(v==='avatar'){if(stats(s).done>=[0,3,9][i])s.avatar={i,at:now()};persist(player.id,s);return render()}
- if(v==='child'){parentId=arg;return render()}
+ if(v==='avatar'){if(stats(s).done>=[0,3,9][i])s.avatar={...s.avatar,i,at:now()};persist(player.id,s);return render()}
+ if(v==='child'&&unlocked>now()){parentId=arg;return render()}
  if(v==='refresh'){Promise.all(all().map(sync)).then(()=>{if(view==='parent')render()});return}
  if(v==='assign'&&unlocked>now()){
  const t=load(parentId);t.plan={i:Number(root.querySelector('select').value),goal:Math.min(50,Math.max(1,Math.round(Number(root.querySelector('input').value)||5))),at:now()};persist(parentId,t);$('#k-saved').textContent='Saved · '+quests[t.plan.i].title;return
