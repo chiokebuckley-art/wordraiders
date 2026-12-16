@@ -1,0 +1,72 @@
+body.k-active #root, #kingdom[hidden],#kingdom-back[hidden]{display:none!important}
+body.k-active{overflow:hidden!important}
+#kingdom,#kingdom-back{font:500 17px/1.4 ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#fffbec}
+#kingdom{--gold:#ffcf73;--lime:#c1ff52;position:fixed;inset:0;z-index:99999;background:radial-gradient(ellipse at top,#214565,#071326 75%);overflow:auto;overscroll-behavior:contain;text-align:center;color-scheme:dark}
+#kingdom *{box-sizing:border-box}
+#kingdom .shell{margin:auto;max-width:650px;min-height:100%;display:flex;flex-direction:column;background:linear-gradient(155deg,#153353,#07162b);box-shadow:0 0 80px #02091688}
+#kingdom button,#kingdom-back{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#193655;color:inherit;border:1px solid #395878;min-height:46px;padding:10px 14px;border-radius:15px;cursor:pointer;font:inherit;font-weight:750;transition:filter .15s,transform .15s;line-height:1.25}
+#kingdom button:disabled{opacity:.55;cursor:default}
+#kingdom button:hover:not(:disabled){filter:brightness(1.15)}
+#kingdom button:active{transform:scale(.97)}
+#kingdom :focus-visible{outline:3px solid #75edff;outline-offset:2px}
+#kingdom header,#kingdom nav{display:flex;align-items:center;justify-content:space-between;gap:4px;position:sticky;z-index:4;background:#0a1a31fa}
+#kingdom header{top:0;padding:calc(8px + env(safe-area-inset-top)) 15px 8px;border-bottom:2px solid var(--gold)}
+#kingdom header button,#kingdom nav button{background:none;border:none;padding:0;min-width:44px}
+#kingdom button.brand{font:1000 clamp(19px,6vw,28px)/1 system-ui;letter-spacing:-1px;gap:0}
+#kingdom strong,#kingdom button.active{color:var(--lime)}
+#kingdom nav{bottom:0;margin-top:auto;padding:6px 5px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #c4984c}
+#kingdom nav button{flex:1;flex-direction:column;font-size:clamp(10px,2.8vw,14px);min-height:52px;gap:4px}
+#kingdom svg{height:24px;width:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#kingdom .art{display:block;background-repeat:no-repeat}
+#kingdom .realm,.new-player:before{background-image:url(./realm.webp);background-size:200% 200%}
+#kingdom .atlas{background-image:url(./atlas.webp);background-size:300% 300%}
+#kingdom .a0,#kingdom .a4{background-position:0 0}
+#kingdom .a1,#kingdom .a6{background-position:100% 0}
+#kingdom .a2,#kingdom .a10{background-position:0 100%}
+#kingdom .a3,#kingdom .a12{background-position:100% 100%}
+#kingdom .a5{background-position:50% 0}
+#kingdom .a7{background-position:0 50%}
+#kingdom .a8{background-position:50% 50%}
+#kingdom .a9{background-position:100% 50%}
+#kingdom .a11{background-position:50% 100%}
+#kingdom .portrait,#kingdom .thumb{flex:none;width:48px;height:48px;border-radius:13px;border:1px solid var(--gold)}
+#kingdom .portrait{width:42px;height:42px;border-radius:50%}
+#kingdom .vista{position:relative;overflow:hidden;height:min(42svh,80vw,465px);flex:none}
+#kingdom .vista.short{height:min(27svh,54vw,315px)}
+#kingdom .vista .art{position:absolute;width:100%;aspect-ratio:1;top:52%;transform:translateY(-52%)}
+#kingdom .vista>span:last-of-type,#kingdom .vista>b{position:absolute;left:50%;transform:translateX(-50%);top:14px;white-space:nowrap;background:#091934e8;border:1px solid var(--gold);padding:6px 15px;border-radius:50px;font:bold 18px Georgia;color:#fff2ce}
+#kingdom .vista>b{color:var(--gold);padding:4px 9px}
+#kingdom main{padding:22px clamp(15px,5vw,35px) 26px;position:relative;outline:none}
+#kingdom .vista+main{border-top:2px solid var(--gold);border-radius:26px 26px 0 0;margin-top:-18px;background:linear-gradient(#0d2544,transparent)}
+#kingdom h1,#kingdom h2,#kingdom h3{font:900 clamp(29px,7vw,43px)/1.12 Georgia,serif;margin:8px 0 12px;letter-spacing:-.7px;color:#fff6de;overflow-wrap:anywhere}
+#kingdom h2{font-size:30px}
+#kingdom h3{font-size:22px;margin-top:24px}
+#kingdom .eyebrow{color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:850}
+#kingdom p{margin:10px auto 16px;max-width:42ch;line-height:1.45}
+#kingdom .tiles,#kingdom .options,#kingdom .pair{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#kingdom .tiles{font-weight:900;font-size:clamp(18px,5vw,27px);margin:18px auto}
+#kingdom em{background:#fff2cf;color:#0b1b32;border-radius:12px;padding:6px 13px;font-style:normal;box-shadow:0 4px #c7a565}
+#kingdom em:first-child,#kingdom .go,#kingdom .mini{background:linear-gradient(#d8ff78,#b3f640);color:#101f33;box-shadow:0 4px #6b9d28;border:none}
+#kingdom .go{width:100%;font-size:21px;min-height:55px;font-weight:900;margin:9px 0 12px;border-radius:18px}
+#kingdom .quiet{background:none;border:0;font-size:14px;color:#c1e6ff;padding:8px}
+#kingdom .line,#kingdom .item{display:flex;width:100%;text-align:left;gap:12px;margin:10px 0;align-items:center;overflow-wrap:anywhere}
+#kingdom .line>span:not(.art),#kingdom .item>span:not(.art){flex:1}
+#kingdom .item{padding:9px 0;border-bottom:1px solid #ffffff22}
+#kingdom small{display:block;color:#bfd2e6;font:500 14px/1.5 system-ui;margin-top:4px}
+#kingdom .options button{flex:auto;min-height:52px;font-size:18px}
+#kingdom .hint{color:#ffdb97}
+#kingdom progress{width:100%;accent-color:var(--lime)}
+#kingdom input,#kingdom select{display:block;width:100%;font:inherit;padding:14px;background:#07162b;border:1px solid #7596bb;color:white;border-radius:12px;margin:8px 0}
+#kingdom .chart{display:flex;justify-content:space-around;align-items:end;font-size:13px}
+#kingdom .chart i{display:block;background:var(--lime);border-radius:5px;width:20px;margin:6px auto}
+#kingdom .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#kingdom-back{position:fixed;z-index:120;top:calc(7px + env(safe-area-inset-top));left:8px;color:white;font:700 14px system-ui;min-height:40px}
+body:has(#kingdom-back:not([hidden])) .sl-home-head{margin-top:55px}
+#root .new-player{border:none;display:grid;gap:12px;padding:0}
+#root .new-player:before{content:'';display:block;aspect-ratio:2.8;background-size:200% auto;background-position:0 27%;border-radius:18px}
+#root .new-player .name-row{display:grid;gap:10px}
+#root .new-player input{width:100%;max-width:none}
+#root .new-player .primary{flex:1}
+@media(max-height:700px){#kingdom .vista{height:32svh}#kingdom main{padding-top:16px}#kingdom .tiles{margin:10px auto}}
+@media(prefers-reduced-motion:reduce){#kingdom button{transition:none}}
+#kingdom a{color:#c1e6ff;text-decoration:underline;display:inline-block;padding:10px 0}
