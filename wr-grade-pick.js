@@ -13,7 +13,8 @@
   var g = s.placedGrade; if (g && !s.grades[g]) s.grades[g] = { status: 'in-progress', units: {}, gate: { oral: [], unseenComprehension: [], book: null }, optionalWriting: [], certificate: null, checkFails: [] };
   try { localStorage.setItem(k, JSON.stringify(s)); } catch (e) {}
  }
- function speak(t){ try { import(BASE + 'wr-voice.js?v=3').then(function(m){ m.speak(t); }); } catch (e) {} }
+ var voiceModule=null; try { import(BASE + 'wr-voice.js?v=4').then(function(m){ voiceModule=m; }).catch(function(){}); } catch(e) {}
+ function speak(t){ try { if(voiceModule)voiceModule.speak(t);else import(BASE + 'wr-voice.js?v=4').then(function(m){ m.speak(t); }).catch(function(){}); } catch (e) {} }
  var CSS = '#wr-gp{position:fixed;inset:0;z-index:2147483000;background:#0b1b2bd9;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));font-family:"Trebuchet MS",system-ui,-apple-system,sans-serif}' +
   '#wr-gp .c{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#132a40;color:#f4f7fb;border:2px solid #2b4966;border-radius:22px;padding:18px 16px 16px;box-shadow:0 -8px 30px #0008}' +
   '#wr-gp .e{font-size:12px;letter-spacing:.16em;font-weight:800;color:#bfff73;margin:0 0 4px}#wr-gp h2{font-size:26px;margin:0 0 4px;line-height:1.15;display:flex;gap:8px;align-items:center}#wr-gp p{margin:4px 0 10px;color:#dbe6f2;font-size:17px}' +
@@ -22,7 +23,7 @@
   '#wr-gp .p{background:#bfff73;color:#13230a}#wr-gp .b{background:#1a3654;color:#f4f7fb;border:1px solid #2b4966}#wr-gp .x{background:none;border:0;color:#b8c7da;font-weight:800;min-height:44px;width:100%;font-size:15px}' +
   '#wr-gp .h{width:40px;height:40px;border-radius:12px;border:0;background:#1c2b3a;color:#fff;font-size:18px;flex:none}#wr-gp .w{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 4px;font-weight:700}#wr-gp .w label{display:flex;gap:6px;align-items:center;min-height:44px}';
  var el = null, step = 'pick', G = null, mode = 'first';
- function close(reload){ if (el) { el.remove(); el = null; } if (reload) location.reload(); }
+ function close(reload){ if(voiceModule)voiceModule.cancel(); if (el) { el.remove(); el = null; } if (reload) location.reload(); }
  function go(path){ location.href = BASE + path; }
  function render(){
   var p = player(); if (!p) return close();

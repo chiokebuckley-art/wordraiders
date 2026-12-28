@@ -4,7 +4,7 @@
 // Content is DRAFT (not educator-reviewed); everything can be read aloud with the device's best voice.
 import {MARKS, SLOT, ACCENT} from './content.js?v=ds-1';
 import {fresh, dayKey, addDays, seeded, shuffle, stopsReached, modeFor, refreshUnlocks, grownUpUnlock, status, tierOpen, planDay, introduce, answer, setGlyphs, opener} from './engine.js?v=ds-1';
-import {speak, blocked as voiceBlocked} from '../wr-voice.js?v=3';
+import {speak, blocked as voiceBlocked} from '../wr-voice.js?v=4';
 import {miss as notebookMiss} from '../wr-notebook.js?v=nb-1';
 
 const app = document.querySelector('#app');

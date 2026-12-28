@@ -1,8 +1,11 @@
 // WordRaiders reading voice for the standalone pages (Sound Code, First Steps, Sentence Decoder).
-// Same choice as the main app: the player's own voice from Settings if it is set, otherwise the best English voice
+// Fixed instruction clips use Heart first; for dynamic speech, same choice as the main app: the player's own voice from Settings if it is set, otherwise the best English voice
 // on the device (Google US English first, then premium / enhanced / natural voices; novelty voices last), at the
 // player's speech rate and volume. Honours Mute and "voice reading" off. Voices load late on some phones, so the
 // list is re-read when the device announces them.
+import {playHeart,cancelHeart,hasHeart,heartDuration,commanderText} from './wr-heart.js?v=1';
+export {heartDuration,commanderText};
+const activeId = () => {try{return JSON.parse(localStorage.getItem('wordraiders.players.v1')||'null')?.active||''}catch{return ''}};
 const save = () => { try { const r = JSON.parse(localStorage.getItem('wordraiders.players.v1') || 'null'); const id = r && r.active; return id ? JSON.parse(localStorage.getItem(`wordraiders.save.${id}`) || '{}') || {} : {}; } catch { return {}; } };
 export function settings(){ const s = save().settings || {}; const num = (v, d) => Number.isFinite(+v) ? +v : d;
  return { mute: s.mute === true, speech: s.speech !== false, voice: typeof s.voice === 'string' ? s.voice.trim() : '', speechVolume: Math.min(1, num(s.speechVolume, .85)), speechRate: Math.max(.75, Math.min(1.1, num(s.speechRate, .9))) }; }
@@ -36,13 +39,41 @@ export function blocked(){ const s = settings();
  if (s.speechVolume <= 0) return 'Voice volume is zero. Raise Voice volume in Settings.';
  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return 'This browser has no reading voice. Try your device browser.';
  return ''; }
-/** Speak text with the app's voice. opts: { rate (multiplier on the player's rate), onboundary, onstart, onend }. */
-export function speak(text, opts = {}){
- if (blocked() || !text) return null;
- const s = settings(); speechSynthesis.cancel();
+// Cancel both playback modes; word-boundary read-aloud remains native and unmodified.
+let nativeCancel=null;
+export function cancel(){cancelHeart();const old=nativeCancel;nativeCancel=null;try{if(typeof speechSynthesis!=='undefined')speechSynthesis.cancel()}catch{};try{old?.()}catch{}}
+function nativeSpeak(text,opts,s){
+ if(typeof window==='undefined'||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){opts.onerror?.('This browser has no reading voice.');return null}
  const u = new SpeechSynthesisUtterance(text), v = pickVoice();
  if (v) u.voice = v; u.lang = (v?.lang || 'en-US').replace('_', '-');
  u.rate = Math.max(.6, Math.min(1.1, s.speechRate * (opts.rate || 1))); u.pitch = 1; u.volume = s.speechVolume;
- if (opts.onboundary) u.onboundary = opts.onboundary; if (opts.onstart) u.onstart = opts.onstart; if (opts.onend) u.onend = opts.onend;
- speechSynthesis.speak(u); return u;
+ if (opts.onboundary) u.onboundary = opts.onboundary; if (opts.onstart) u.onstart = opts.onstart;
+ let ended=false;const finish=()=>{if(ended)return;ended=true;if(nativeCancel===stopped)nativeCancel=null;};
+ const stopped=()=>{if(ended)return;finish();opts.oncancel?.()};nativeCancel=stopped;
+ u.onend=e=>{if(ended)return;finish();opts.onend?.(e)};
+ u.onerror=e=>{if(ended)return;finish();if(['canceled','interrupted'].includes(e.error))opts.oncancel?.();else opts.onerror?.('Device voice unavailable. Continue using the text.')};
+ speechSynthesis.speak(u);return u;
+}
+/** Heart is used only for exact fixed instructions. Dynamic text and synchronized word/phoneme speech keep the original device voice. */
+export function speak(text, opts = {}){
+ if(!text)return null;const s=settings(),pid=activeId();
+ if(s.mute||!s.speech||s.speechVolume<=0)return null;
+ cancel();
+ const allowed=()=>{const q=settings();return activeId()===pid&&!q.mute&&q.speech&&q.speechVolume>0&&(!opts.allowed||opts.allowed())};
+ if(!opts.onboundary&&hasHeart(text)){
+  const result=playHeart(text,{rate:s.speechRate*(opts.rate||1),volume:s.speechVolume,allowed,onstart:opts.onstart,onend:opts.onend,oncancel:opts.oncancel,
+   fallback:()=>{if(allowed())nativeSpeak(text,opts,settings());else opts.oncancel?.()}});
+  if(result)return result;
+ }
+ return nativeSpeak(text,opts,s);
+}
+/** Fixed instruction audio with an explicit tap, status and Stop. No user or lesson-answer text is sent. */
+export function hearControl(text, label='Hear directions · Heart'){
+ const box=document.createElement('span'),button=document.createElement('button'),status=document.createElement('small');box.className='heart-control';button.type='button';button.className='heart-hear secondary';button.textContent='🔊 '+label;button.setAttribute('aria-pressed','false');status.className='heart-status';status.setAttribute('role','status');box.append(button,status);
+ let running=false;
+ const finish=(message='')=>{running=false;button.setAttribute('aria-pressed','false');button.textContent='🔊 '+label;status.textContent=message};
+ button.onclick=()=>{if(running){cancel();finish();return}const s=settings();if(s.mute||!s.speech||s.speechVolume<=0){finish(blocked()||'Voice is off.');return}
+  running=true;button.setAttribute('aria-pressed','true');button.textContent='■ Stop narration';status.textContent='Preparing voice…';
+  const r=speak(text,{allowed:()=>box.isConnected,onstart:()=>{if(running)status.textContent='Reading aloud'},onend:()=>finish(),oncancel:()=>finish(),onerror:m=>finish(m||'Voice unavailable. Read the text instead.')});if(!r&&running)finish(blocked()||'Voice unavailable. Read the text instead.');
+ };return box;
 }
