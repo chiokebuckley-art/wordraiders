@@ -8,7 +8,7 @@ import {ITEMS} from '../sentence-decoder/items.js?v=dc-1';
 import {panel} from '../sentence-decoder/art.js?v=fs-1';
 import {PASSAGES as G1} from '../grade-journey/content-g1.js?v=gj-2';
 import {PASSAGES as G2} from '../grade-journey/content-g2.js?v=gj-2';
-import {speak, blocked as voiceBlocked} from '../wr-voice.js?v=3';
+import {speak, blocked as voiceBlocked} from '../wr-voice.js?v=4';
 import {miss as notebookMiss} from '../wr-notebook.js?v=nb-1';
 
 const app = document.querySelector('#app');

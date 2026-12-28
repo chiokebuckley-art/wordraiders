@@ -117,7 +117,8 @@
  function guide(id){ return GUIDES.filter(function(g){ return g.id === id; })[0]; }
 
  // ---------- speech (off until the kid taps Hear it; never unmutes the app) ----------
- var voice = null;
+ var voice = null, heartVoice = null;
+ try { import(ROOT + 'wr-voice.js?v=4').then(function(m){ heartVoice = m; }).catch(function(){}); } catch(e) {}
  function pickVoice(){
   if (!('speechSynthesis' in window)) return null;
   var vs = speechSynthesis.getVoices().filter(function(v){ return /^en/i.test(v.lang); });
@@ -125,8 +126,8 @@
   vs.sort(function(a, b){ return score(b) - score(a); });
   return vs[0] || null;
  }
- function say(text){ try { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text.replace(/[✓▸→]/g, '')); voice = voice || pickVoice(); if (voice) u.voice = voice; u.rate = 0.95; speechSynthesis.speak(u); } catch (e) {} }
- function hush(){ try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {} }
+ function say(text){ try { if (heartVoice) { heartVoice.speak(text); return; } var cfg=gameSave().settings||{}; if(cfg.mute||cfg.speech===false||Number(cfg.speechVolume)===0||!('speechSynthesis' in window)) return; speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text.replace(/[✓▸→]/g, '')); voice = voice || pickVoice(); if (voice) u.voice = voice; u.rate = Number(cfg.speechRate)||0.95; u.volume=Number.isFinite(Number(cfg.speechVolume))?Math.max(0,Math.min(1,Number(cfg.speechVolume))):.85; speechSynthesis.speak(u); } catch(e) {} }
+ function hush(){ try { if (heartVoice) heartVoice.cancel(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {} }
 
  // ---------- the overlay ----------
  var cur = null;
@@ -198,7 +199,8 @@
    bub.style.top = Math.max(8, rb.y - bh - 18) + 'px';
   }
   var words = (step.cap || '').split(/\s+/).length;
-  await waitStep(st, step.hold || Math.max(2200, 900 + words * 330));
+  var voiceMs=st.hear&&heartVoice?1000*heartVoice.heartDuration(step.cap||'')/heartVoice.settings().speechRate+180:0;
+  await waitStep(st, Math.max(step.hold || Math.max(2200, 900 + words * 330), voiceMs));
   return true;
  }
 

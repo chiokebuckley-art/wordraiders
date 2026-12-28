@@ -1,0 +1,456 @@
+{
+  "voice": "Kokoro af_heart",
+  "version": "1",
+  "rate": 1.0,
+  "clips": {
+    "The Journey goes one stop at a time.": {
+      "file": "5247d5f8c7e44e733cef.m4a",
+      "seconds": 2.144,
+      "bytes": 18685,
+      "group": "How-to"
+    },
+    "Each stop: learn it, then a quick check.": {
+      "file": "9f65cf80dd68d9141f26.m4a",
+      "seconds": 2.336,
+      "bytes": 20129,
+      "group": "How-to"
+    },
+    "Pass the check and the stop locks in.": {
+      "file": "6ec9062a0c5cb831ebfe.m4a",
+      "seconds": 2.229,
+      "bytes": 18784,
+      "group": "How-to"
+    },
+    "Know some already? Place me can skip ahead. You don’t have to.": {
+      "file": "9cb35663bd2851935563.m4a",
+      "seconds": 3.381,
+      "bytes": 25730,
+      "group": "How-to"
+    },
+    "Now you try: Begin at the start.": {
+      "file": "d2d71a209b254adda38f.m4a",
+      "seconds": 2.165,
+      "bytes": 18487,
+      "group": "How-to"
+    },
+    "Let’s keep your journey going.": {
+      "file": "8a5ddefb369a13c9d7e1.m4a",
+      "seconds": 1.696,
+      "bytes": 15666,
+      "group": "How-to"
+    },
+    "Your next task glows.": {
+      "file": "1923dff8a7d333e7219c.m4a",
+      "seconds": 1.525,
+      "bytes": 14807,
+      "group": "How-to"
+    },
+    "Tap it to start. When it’s done, you can go to the next one.": {
+      "file": "f3aa78c0f45399af41a0.m4a",
+      "seconds": 3.509,
+      "bytes": 27439,
+      "group": "How-to"
+    },
+    "Done tasks get a tick.": {
+      "file": "0076bbc1b555811ba53e.m4a",
+      "seconds": 1.547,
+      "bytes": 14524,
+      "group": "How-to"
+    },
+    "Now you try.": {
+      "file": "a09e5f67501b2830254b.m4a",
+      "seconds": 1.163,
+      "bytes": 11736,
+      "group": "How-to"
+    },
+    "Make a new word.": {
+      "file": "da6286afc81af9878aa5.m4a",
+      "seconds": 1.227,
+      "bytes": 12541,
+      "group": "How-to"
+    },
+    "Tap re first.": {
+      "file": "d57216839a71a4e8fd39.m4a",
+      "seconds": 1.248,
+      "bytes": 12582,
+      "group": "How-to"
+    },
+    "Then tap play.": {
+      "file": "eaed23a66668b026747e.m4a",
+      "seconds": 1.184,
+      "bytes": 11250,
+      "group": "How-to"
+    },
+    "Now snap yours.": {
+      "file": "d4c9bc3451bb4e1ccf9a.m4a",
+      "seconds": 1.355,
+      "bytes": 12686,
+      "group": "How-to"
+    },
+    "This is a sound box. Each box holds one sound.": {
+      "file": "a568560ce06744ae71eb.m4a",
+      "seconds": 3.317,
+      "bytes": 25574,
+      "group": "How-to"
+    },
+    "Tap Hear the word to listen.": {
+      "file": "97d21f2c0d69de4f1056.m4a",
+      "seconds": 1.632,
+      "bytes": 15488,
+      "group": "How-to"
+    },
+    "The first sound goes here.": {
+      "file": "94d8b590d2e21f0764be.m4a",
+      "seconds": 1.611,
+      "bytes": 14542,
+      "group": "How-to"
+    },
+    "Tap the letter for that sound. The box lights up.": {
+      "file": "a16a056c34cf61229423.m4a",
+      "seconds": 2.933,
+      "bytes": 23349,
+      "group": "How-to"
+    },
+    "Now you fill the boxes, one sound each.": {
+      "file": "37146295de6e5ca79aa4.m4a",
+      "seconds": 2.549,
+      "bytes": 21133,
+      "group": "How-to"
+    },
+    "The Library has four kinds of things.": {
+      "file": "d932613e214a04d75c06.m4a",
+      "seconds": 2.187,
+      "bytes": 18786,
+      "group": "How-to"
+    },
+    "Learn: lessons that teach you something new.": {
+      "file": "b152c3818e5e66eab32f.m4a",
+      "seconds": 2.421,
+      "bytes": 20087,
+      "group": "How-to"
+    },
+    "Drill: quick practice.": {
+      "file": "586012e599fc33330648.m4a",
+      "seconds": 1.589,
+      "bytes": 14818,
+      "group": "How-to"
+    },
+    "Play: word games.": {
+      "file": "d1d73877a46986776e32.m4a",
+      "seconds": 1.44,
+      "bytes": 14115,
+      "group": "How-to"
+    },
+    "Friends: play together.": {
+      "file": "e51bd1ed61103cb6d4da.m4a",
+      "seconds": 1.525,
+      "bytes": 14636,
+      "group": "How-to"
+    },
+    "Now you try: pick a kind.": {
+      "file": "e44580fbb5816c14933a.m4a",
+      "seconds": 1.867,
+      "bytes": 16589,
+      "group": "How-to"
+    },
+    "Your next topic glows.": {
+      "file": "9fbbff772e644848dba3.m4a",
+      "seconds": 1.568,
+      "bytes": 14779,
+      "group": "How-to"
+    },
+    "CONTINUE opens your next step.": {
+      "file": "90ef5e9c91eb2109e2fc.m4a",
+      "seconds": 1.845,
+      "bytes": 16557,
+      "group": "How-to"
+    },
+    "Each step: read a card, then answer a check.": {
+      "file": "d475e76a1f92e5a7a871.m4a",
+      "seconds": 2.528,
+      "bytes": 21173,
+      "group": "How-to"
+    },
+    "Follow the path: one idea at a time.": {
+      "file": "e584b631089080fc93f6.m4a",
+      "seconds": 2.571,
+      "bytes": 20982,
+      "group": "How-to"
+    },
+    "Look at the picture, then check what it shows.": {
+      "file": "606cdd7b60d4a03abe68.m4a",
+      "seconds": 2.507,
+      "bytes": 20773,
+      "group": "How-to"
+    },
+    "Browse is for looking around. It doesn’t move your path.": {
+      "file": "c23e138bf0980ed65efd.m4a",
+      "seconds": 3.125,
+      "bytes": 24526,
+      "group": "How-to"
+    },
+    "Now you try: start your path.": {
+      "file": "9f92af75386022579a0d.m4a",
+      "seconds": 1.995,
+      "bytes": 17237,
+      "group": "How-to"
+    },
+    "The picture shows what the word means here.": {
+      "file": "7805f14ee0d3d6b1b502.m4a",
+      "seconds": 2.315,
+      "bytes": 19799,
+      "group": "How-to"
+    },
+    "Tap Compare to see a different picture.": {
+      "file": "2d6dbfe13d9331285023.m4a",
+      "seconds": 2.037,
+      "bytes": 17650,
+      "group": "How-to"
+    },
+    "What changed? That is the difference the small word makes.": {
+      "file": "dde31639b3d63f99b3b9.m4a",
+      "seconds": 3.125,
+      "bytes": 24701,
+      "group": "How-to"
+    },
+    "Now you try: tap Compare.": {
+      "file": "8765d489dfd0ebe9241f.m4a",
+      "seconds": 1.931,
+      "bytes": 16815,
+      "group": "How-to"
+    },
+    "Home starts with CONTINUE.": {
+      "file": "1bc9aca69a04c57bc768.m4a",
+      "seconds": 1.717,
+      "bytes": 15493,
+      "group": "How-to"
+    },
+    "It opens the next stop on the Journey.": {
+      "file": "88d954f93f254d6f1d8a.m4a",
+      "seconds": 2.272,
+      "bytes": 19273,
+      "group": "How-to"
+    },
+    "If no Journey stop is open, CONTINUE opens Word Quest instead.": {
+      "file": "84bb63a770681222037c.m4a",
+      "seconds": 4.213,
+      "bytes": 32101,
+      "group": "How-to"
+    },
+    "TODAY is the daily list.": {
+      "file": "f72aecad8c81582aa12d.m4a",
+      "seconds": 1.675,
+      "bytes": 15163,
+      "group": "How-to"
+    },
+    "Your child goes down it, one task at a time.": {
+      "file": "875c9d7feeef29698361.m4a",
+      "seconds": 2.784,
+      "bytes": 22334,
+      "group": "How-to"
+    },
+    "After each task, a card offers Next task or Back to Home.": {
+      "file": "480452a6ff85fbc31105.m4a",
+      "seconds": 3.744,
+      "bytes": 28833,
+      "group": "How-to"
+    },
+    "Stars show progress. Bronze: the word power is learned.": {
+      "file": "cf3fa3c01eaa7bb5e852.m4a",
+      "seconds": 3.765,
+      "bytes": 28358,
+      "group": "How-to"
+    },
+    "Silver: the chapter boss is beaten.": {
+      "file": "70e234d9e88de24719be.m4a",
+      "seconds": 2.357,
+      "bytes": 20194,
+      "group": "How-to"
+    },
+    "Gold: remembered later, in the Daily Raid.": {
+      "file": "ca39cc022e925200fac0.m4a",
+      "seconds": 2.464,
+      "bytes": 20968,
+      "group": "How-to"
+    },
+    "Grown-up pages are under Me → Grown-ups.": {
+      "file": "0a0f344a9a6b2bb72fda.m4a",
+      "seconds": 2.421,
+      "bytes": 20235,
+      "group": "How-to"
+    },
+    "Hold the button to open.": {
+      "file": "4f2f76de09d99337fb54.m4a",
+      "seconds": 1.611,
+      "bytes": 14667,
+      "group": "How-to"
+    },
+    "Daily time sets the pace of the Journey.": {
+      "file": "2d30dc5418313c6119d5.m4a",
+      "seconds": 2.464,
+      "bytes": 20691,
+      "group": "How-to"
+    },
+    "Pick minutes per day.": {
+      "file": "74a26bb5a200b1f8bd08.m4a",
+      "seconds": 1.376,
+      "bytes": 13659,
+      "group": "How-to"
+    },
+    "A stop still finishes only when it is mastered.": {
+      "file": "7d98a38dff35fc254205.m4a",
+      "seconds": 2.784,
+      "bytes": 22509,
+      "group": "How-to"
+    },
+    "Sound, voice and motion are in Settings.": {
+      "file": "35373b01b8275a47f2c0.m4a",
+      "seconds": 2.443,
+      "bytes": 20765,
+      "group": "How-to"
+    },
+    "Mute here and how-tos stay quiet too.": {
+      "file": "38adc5f857d8ab126f14.m4a",
+      "seconds": 2.315,
+      "bytes": 19582,
+      "group": "How-to"
+    },
+    "Set a PIN to keep the grown-up pages private.": {
+      "file": "9bbc6d82ce08f5cf70b7.m4a",
+      "seconds": 3.104,
+      "bytes": 25169,
+      "group": "How-to"
+    },
+    "Every how-to guide can be replayed here.": {
+      "file": "6467de5b707a634e87bc.m4a",
+      "seconds": 2.165,
+      "bytes": 19060,
+      "group": "How-to"
+    },
+    "Each guide shows one move on the real screen,": {
+      "file": "8b7229a9d1dc7ba79c5a.m4a",
+      "seconds": 2.507,
+      "bytes": 21098,
+      "group": "How-to"
+    },
+    "then hands it back.": {
+      "file": "a7022afbea9706047616.m4a",
+      "seconds": 1.333,
+      "bytes": 12547,
+      "group": "How-to"
+    },
+    "Which grade are you in? Pick your grade, or skip and we will find your level.": {
+      "file": "0f1e427827d22469af4d.m4a",
+      "seconds": 4.32,
+      "bytes": 31763,
+      "group": "Lesson directions"
+    },
+    "Pick a crayon first.": {
+      "file": "d2c042a4fe5bc1c89896.m4a",
+      "seconds": 1.483,
+      "bytes": 13757,
+      "group": "Lesson directions"
+    },
+    "Pick a crayon, then tap a part to color it.": {
+      "file": "b3816c5c1ad4ba6295ef.m4a",
+      "seconds": 2.699,
+      "bytes": 22153,
+      "group": "Lesson directions"
+    },
+    "Now color it from memory. Pick a crayon, then tap a part.": {
+      "file": "2c279c0b2f36da10443f.m4a",
+      "seconds": 3.616,
+      "bytes": 27628,
+      "group": "Lesson directions"
+    },
+    "What does it mean?": {
+      "file": "3438bb99ed3a41875f6d.m4a",
+      "seconds": 1.141,
+      "bytes": 11850,
+      "group": "Lesson directions"
+    },
+    "Which picture shows it?": {
+      "file": "4251e7da42c97813c0fd.m4a",
+      "seconds": 1.483,
+      "bytes": 14109,
+      "group": "Lesson directions"
+    },
+    "Is it a fact the text says, a fair guess, or not in the text?": {
+      "file": "e4cc7c58041ee4e1744f.m4a",
+      "seconds": 3.509,
+      "bytes": 26984,
+      "group": "Lesson directions"
+    },
+    "Fix it! One mark is wrong. Tap it.": {
+      "file": "03196965115de06ea639.m4a",
+      "seconds": 2.165,
+      "bytes": 18430,
+      "group": "Lesson directions"
+    },
+    "Welcome to Learning Commander. Pick a mission from today’s plan, complete the learning activity, and return here when you’re done. Your results update your plan.": {
+      "file": "f782d9b08481d43c062f.m4a",
+      "seconds": 9.269,
+      "bytes": 62217,
+      "group": "Commander"
+    },
+    "In Sound Code, listen carefully and practise recognizing letter sounds. Use the activity’s own Hear controls, then make your own answer.": {
+      "file": "811219efc16f0303ceea.m4a",
+      "seconds": 8.544,
+      "bytes": 57556,
+      "group": "Commander"
+    },
+    "In the Vocabulary workshop, read the word, study its meaning in context, and choose your own answer.": {
+      "file": "9a1140854bc97d2c95c4.m4a",
+      "seconds": 6.005,
+      "bytes": 42905,
+      "group": "Commander"
+    },
+    "In Sentence Decoder, look for who did what and how the sentence fits together. Read the directions and work through each step.": {
+      "file": "85ad6d82ca004872cc28.m4a",
+      "seconds": 7.136,
+      "bytes": 49683,
+      "group": "Commander"
+    },
+    "In Daily Comprehension, read or listen to the passage, then answer using details from the text.": {
+      "file": "2f83fd891f46beab19cc.m4a",
+      "seconds": 6.155,
+      "bytes": 43782,
+      "group": "Commander"
+    },
+    "In Reading Intelligence Academy, look for evidence and relationships. Explain your thinking before you check your answer.": {
+      "file": "e1e46b7c11d45d3b6f61.m4a",
+      "seconds": 7.072,
+      "bytes": 48941,
+      "group": "Commander"
+    },
+    "For your review, open the Reading Intelligence Academy and complete the scheduled check without relying on hints.": {
+      "file": "dd6cd6271af68e386f60.m4a",
+      "seconds": 6.88,
+      "bytes": 47804,
+      "group": "Commander"
+    },
+    "For the Kingdom review, return to the adventure and practise the due word powers. Try on your own first.": {
+      "file": "84903555aad46ba7eea1.m4a",
+      "seconds": 5.984,
+      "bytes": 42174,
+      "group": "Commander"
+    },
+    "Your plan uses recorded practice and review. Skills without independent evidence are marked not yet tested.": {
+      "file": "7886aa5c0a502f409f1a.m4a",
+      "seconds": 7.136,
+      "bytes": 49150,
+      "group": "Commander"
+    }
+  },
+  "commander": {
+    "welcome": "Welcome to Learning Commander. Pick a mission from today’s plan, complete the learning activity, and return here when you’re done. Your results update your plan.",
+    "sound": "In Sound Code, listen carefully and practise recognizing letter sounds. Use the activity’s own Hear controls, then make your own answer.",
+    "vocab": "In the Vocabulary workshop, read the word, study its meaning in context, and choose your own answer.",
+    "sentence": "In Sentence Decoder, look for who did what and how the sentence fits together. Read the directions and work through each step.",
+    "reading": "In Daily Comprehension, read or listen to the passage, then answer using details from the text.",
+    "reasoning": "In Reading Intelligence Academy, look for evidence and relationships. Explain your thinking before you check your answer.",
+    "reassess": "For your review, open the Reading Intelligence Academy and complete the scheduled check without relying on hints.",
+    "kingdom": "For the Kingdom review, return to the adventure and practise the due word powers. Try on your own first.",
+    "evidence": "Your plan uses recorded practice and review. Skills without independent evidence are marked not yet tested."
+  }
+}

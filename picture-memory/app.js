@@ -6,7 +6,7 @@
 //    Every part right = "Perfect memory!". No timers anywhere.
 // A day = 4 spot-the-change rounds + 3 colour pictures; finishing it ticks Picture Thinking on Today.
 import {OBJECTS, OBJECT_IDS, PALETTE, HEX, draw} from './art.js?v=pm-1';
-import {speak, blocked as voiceBlocked} from '../wr-voice.js?v=3';
+import {speak, blocked as voiceBlocked} from '../wr-voice.js?v=4';
 
 const app = document.querySelector('#app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
