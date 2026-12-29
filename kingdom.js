@@ -146,7 +146,7 @@ function play(s,x){
  const code=stage===0&&current<3?'<div class="tiles"><em>?</em> + <em>'+['build','lock','view'][current]+'</em></div>':'';
  const textInput=stage===2||stage===4;
  return tag('Step '+(stage+1)+' / 5 · '+stages[stage])+(passed?
- '<h2>'+(stage===0?q.win:'Well done!')+'</h2><p><strong>'+q.word+'</strong> · '+q.why+'</p>'+meter(w.level,5)+
+ '<h2>'+(stage===0?q.win:'Well done!')+'</h2><p><strong>'+q.word+'</strong> · '+q.why+'</p>'+meter(w.level,5)+btn('living:'+q.word,'✦ Animate '+q.word,'quiet')+
  (teaching?'<p>Explain “'+q.word+'” to a friend. Use it in a different sentence, then check your meaning.</p>'+btn('example','Show an example','quiet')+'<p id="k-example"></p>':btn('teach','Teach it back','quiet'))+
  big(stage<3?'nextStage':'home',stage<3?'Try '+stages[stage+1].toLowerCase():'Back to the trail')+(stage<3?btn('home','Finish for now','quiet'):''):
  '<h2>'+q.title+'</h2><p>'+prompt+'</p>'+(textInput?'<p>'+q.context+'</p>':code)+
@@ -168,7 +168,7 @@ function home(s,x,q){
  (intro?'<div class="tiles"><em>re</em> + <em>build</em> → <b><strong>re</strong>build</b></div>':'')+
  big('start:'+q.i,w?.level?'Practice now':'Start quest')+
  '<div class="pair">'+btn('map','Explore map','quiet')+btn('classic','All lessons & games','quiet')+'</div>'+
- '<small>'+esc(player.name)+' · '+x.rank+' · Lv '+x.level+'</small>'
+ btn('living:rebuild','✦ Living Words · Dragon & kingdom','quiet')+'<small>'+esc(player.name)+' · '+x.rank+' · Lv '+x.level+'</small>'
 }
 function map(s,x){
  return tag('World map · '+x.done+' / '+quests.length)+'<h2>Choose your trail</h2>'+regions.map((r,i)=>line('region:'+i,scene(i),r,skills[i]+' · '+x.points.slice(3*i,3*i+3).filter(Boolean).length+'/3 found')).join('')+btn('classic','Original quests & academies','quiet')
@@ -250,7 +250,7 @@ function render(){
  switch(view){
  case 'home':content=home(s,x,q);break;
  case 'play':content=play(s,x);break;
- case 'town':content=town(s,x)+team();break;
+ case 'town':content=btn('living:land','✦ Build in 3D','quiet')+town(s,x)+team();break;
  case 'awards':content=awards(s,x)+wardrobe(s,x);break;
  case 'map':content=map(s,x);break;
  case 'region':content=tag(skills[r])+'<h2>'+regions[r]+'</h2>'+quests.filter(t=>t.r===r).map(t=>wordLine(t,s)).join('')+btn('map','‹ World map','quiet');break;
@@ -273,6 +273,7 @@ function leave(action){
 }
 function action(a){
  const [v,arg]=a.split(':'),i=Number(arg),s=load(player.id);
+ if(v==='living')return document.dispatchEvent(new CustomEvent('wr-living',{detail:arg}));
  if(view==='parent'&&unlocked&&now()>=unlocked)return go('parent');
  if(['classic','switch','notebook'].includes(v))return leave(v);
  if(v==='bonus')return start(Math.floor(Math.random()*quests.length),0);
