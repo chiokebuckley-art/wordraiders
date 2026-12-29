@@ -58,3 +58,7 @@ export function speakPreview(text,cardId,kind='say'){
 export function stopAllStudy(){stopStudy();cancelVoice()}
 window.wrStudyHeart=Object.freeze({unlock:unlockStudy,speak:speakStudy,preview:speakPreview,hasLesson,stop:stopAllStudy});
 window.addEventListener('pagehide',stopAllStudy);window.addEventListener('hashchange',stopAllStudy);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAllStudy()});window.addEventListener('storage',()=>{if(!enabled())stopAllStudy()});
+
+export function livingVoice(id,kind,text){
+ return run(m=>m.cards[id]?.[kind]??(kind==='say'?m.preview[text.toLowerCase()]:null),()=>nativeSpeak(text),'wr-living[open]')
+}
