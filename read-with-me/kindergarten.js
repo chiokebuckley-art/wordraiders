@@ -1,0 +1,11 @@
+const p=(id,title,text,qs)=>({id:'rwm-k-'+id,grade:0,pool:'practice',genre:'decodable',source:'app-original',text,title,questions:qs.map(([q,options,answer,evidence,type='literal'])=>({q,options,answer,evidence,type}))});
+export const PASSAGES=[
+ p('mat','Sam and the mat','Sam sat. Sam sat on a mat. A cat sat on the mat.',[['Who sat on the mat?',['Sam and a cat','A dog','A hen'],0,'Sam sat on a mat. A cat sat on the mat.'],['What did Sam sit on?',['A bed','A mat','A log'],1,'Sam sat on a mat.']]),
+ p('map','A map','Pam has a map. Pam can tap the map. Sam can see the map.',[['What does Pam have?',['A cup','A map','A hat'],1,'Pam has a map.'],['Who can see it?',['Sam','A cat','A pig'],0,'Sam can see the map.']]),
+ p('pet','The pet','Ben has a pet. It is a pup. The pup can run. Ben can run.',[['What is the pet?',['A hen','A cat','A pup'],2,'It is a pup.'],['What can the pup do?',['Run','Fly','Swim'],0,'The pup can run.']]),
+ p('ship','The ship','A ship is in the bay. Kim can see the ship. The ship has a red flag.',[['What can Kim see?',['A ship','A bus','A dog'],0,'Kim can see the ship.'],['What color is the flag?',['Blue','Red','Green'],1,'The ship has a red flag.']]),
+ p('hen','The hen','A hen is in a pen. Ned has a bag. Ned can get the hen a bit of corn.',[['Where is the hen?',['In a pen','In a bed','In a van'],0,'A hen is in a pen.'],['What can Ned get the hen?',['A map','Corn','A hat'],1,'Ned can get the hen a bit of corn.']]),
+ p('bug','A bug on a rug','A bug is on a rug. The bug can hop. The bug hops off the rug. A cat can see it.',[['Where is the bug first?',['On a bed','On a rug','In a cup'],1,'A bug is on a rug.','sequence'],['What can the bug do?',['Hop','Sing','Read'],0,'The bug can hop.']]),
+ p('shop','At the shop','Dad and Pat go to a shop. Pat gets a red cap. Dad gets a bag. Pat puts the cap in the bag.',[['What did Pat get?',['A red cap','A red pen','A red cup'],0,'Pat gets a red cap.'],['Where did Pat put it?',['On the mat','In the bag','On the bus'],1,'Pat puts the cap in the bag.']]),
+ p('sun','The sun','The sun is up. Meg has a hat. Meg can run in the sun. Meg has fun.',[['What does Meg have?',['A map','A hat','A sock'],1,'Meg has a hat.'],['What can Meg do in the sun?',['Run','Sit in bed','Read a map'],0,'Meg can run in the sun.']])
+];
